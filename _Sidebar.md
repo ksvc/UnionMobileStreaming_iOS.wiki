@@ -1,10 +1,10 @@
 # [[推流SDK使用指南|Home]]
 
-## 1. 编码环节说明
-* [[集成流程|encoder]]
+## 1. 集成指南
+* [[采集|capture]]
 
-
-## 2. 推流环节说明
-* [[集成流程|publisher]]
+## 2. 开放接口定义
+* [[统一编码器接口|encoder]]
+* [[统一数据发送接口|publisher]]
 
 ## 3. [在线API文档](https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/index.html)

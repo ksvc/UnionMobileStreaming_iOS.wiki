@@ -1,14 +1,14 @@
 ## 推流接口说明
 
-UnionPublisher模块中可任意添加私有的推流协议，您只需要实现UnionPublisher协议即可。
+UnionPublisher模块中可任意添加私有的推流协议，您只需要实现[UnionPublisher][1]协议即可。
 
-example下面支持的推流协议包括：
+[example][2]下面支持的推流协议包括：
 
-* rtmp - 基于librtmp开发
+* [rtmp - 基于librtmp开发][3]
 
 ### 1. 参数设置
 
-#### 1.1 视频参数设置
+#### 1.1 [视频参数设置][4]
 
 ```
 /**
@@ -21,7 +21,7 @@ example下面支持的推流协议包括：
 * 使用rtmp推流时，视频的RTMP Body前一个字节含有格式信息，请务必正确填充
 * 需要在调用startStream方法前设置
 
-#### 1.2 音频参数设置
+#### 1.2 [音频参数设置][5]
 
 ```
 /**
@@ -34,7 +34,7 @@ example下面支持的推流协议包括：
 * 使用rtmp推流时，音频的RTMP Body前两个字节含有格式信息，请务必正确填充
 * 需要在调用startStream方法前设置
 
-#### 1.3 MetaData设置
+#### 1.3 [MetaData设置][6]
 
 ```
 /**
@@ -49,7 +49,7 @@ example下面支持的推流协议包括：
 
 ### 2. 推流过程
 
-#### 2.1 开始推流
+#### 2.1 [开始推流][7]
 ```
 /**
  @abstract 启动推流
@@ -62,7 +62,7 @@ example下面支持的推流协议包括：
 * 如果推流的协议为rtmp，则会在该方法中完成rtmp handshake、connect、publisher以及发送Metadata的动作；
 * 该方法成功返回时，状态会转为`UnionPublisherState_Started`，否则转为`UnionPublisherState_Error`
 
-#### 2.2 数据推送
+#### 2.2 [数据推送][8]
 
 ```
 /**
@@ -79,7 +79,7 @@ example下面支持的推流协议包括：
 	- 在发送音频数据前，推流器会根据audioEncCfg组装Audio Sequence Header，所以请务必填充好audioEncCfg，外部不必再传入Audio Sequence Header的数据进行发送
 	- 如果音频的编码格式为AAC，传入的数据请不要带有ADTS头，推流器内部不再解析AAC数据包
 
-#### 2.3 结束推流
+#### 2.3 [结束推流][9]
 
 ```
 /**
@@ -94,7 +94,7 @@ example下面支持的推流协议包括：
 
 ### 3. 状态
 
-#### 3.1 状态类型定义
+#### 3.1 [状态类型定义][10]
 
 |        定义    	 |       功能      |       说明    |
 |:--------------:|:---------------:|:-------------|
@@ -103,7 +103,7 @@ example下面支持的推流协议包括：
 | UnionPublisherState_Stopped | 推流结束 | 调用stopStream方法后进入该状态 |
 | UnionPublisherState_Error | 推流错误 |  调用startStream方法返回失败或者推流过程中出现错误即进入该状态 |
 
-#### 3.2 表明当前状态的属性
+#### 3.2 [表明当前状态的属性][11]
 
 ```
 /**
@@ -113,3 +113,15 @@ example下面支持的推流协议包括：
 @property (nonatomic, readonly) UnionPublisherState publisherState;
 
 ```
+
+[1]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionPublisher.html
+[2]:https://github.com/ksvc/UnionMobileStreaming_iOS/tree/master/example
+[3]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Classes/UnionLibrtmpPublisher.html
+[4]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionPublisher.html#//api/name/setVideoEncCfg:
+[5]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionPublisher.html#//api/name/setAudioEncCfg:
+[6]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionPublisher.html#//api/name/setMetaData:
+[7]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionPublisher.html#//api/name/startStream:
+[8]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionPublisher.html#//api/name/sendPacket:
+[9]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionPublisher.html#//api/name/stopStream
+[10]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Constants/UnionPublisherState.html
+[11]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionPublisher.html#//api/name/publisherState

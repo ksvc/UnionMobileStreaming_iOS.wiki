@@ -1,10 +1,17 @@
 # [[推流SDK使用指南|Home]]
 
 ## 1. 集成指南
-* [[采集|capture]]
 
-## 2. 开放接口定义
+## 2. 基本功能
+### 2.1 采集
+* [[视频采集|VideoCapture]]
+* [[音频采集|AudioCapture]]
+
+### 2.2 视频处理
+* [[水印(静态/动态)图片|logomark]]
+
+## 3. 开放接口定义
 * [[统一编码器接口|encoder]]
 * [[统一数据发送接口|publisher]]
 
-## 3. [在线API文档](https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/index.html)
+## 4. [在线API文档](https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/index.html)

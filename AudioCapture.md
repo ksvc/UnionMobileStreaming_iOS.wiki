@@ -75,16 +75,14 @@ _aCapDev.effecType = UnionAudioEffectType_ROBOT;
 ```
 
 ## 6. 说明
-```
-1. 本模块是基于AudioUnit实现的低延时音频采集模块；
+* 本模块是基于AudioUnit实现的低延时音频采集模块；
+* 本模块能够对采集的语音添加混响效果(目前支持4类混响场景)，用户可以在音频采集的过程自由切换混响场景；
+* 本模块能够对采集的声音低延时播放，帮助主播选择音效(又称"耳返")；
+* 本模块采集的声音通过回调函数提供出来。
+* 当使用本模块时，需要禁用[UnionAVFCapture][3]中的音频采集，即在创建UnionAVFCapture对象后，不需要调用[addAudioInputsAndOutputs][4]来添加音频采集模块。
 
-2. 本模块能够对采集的语音添加混响效果(目前支持4类混响场景)，用户可以在音频采集的过程自由切换混响场景；
-
-3. 本模块能够对采集的声音低延时播放，帮助主播选择音效(又称"耳返")；
-
-4. 本模块采集的声音通过回调函数提供出来。
-
-```
 
 [1]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Classes/UnionAUAudioCapture.html
 [2]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Constants/UnionAudioEffectType.html
+[3]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Classes/UnionAVFCapture.html
+[4]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Classes/UnionAVFCapture.html#//api/name/addAudioInputsAndOutputs

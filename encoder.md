@@ -82,14 +82,21 @@ UnionEncoderCfg 是一个C语言中的union类型, 音频和视频编码器都�
 ```
 在初始配置中, 指定了启动编码器时的目标码率, 但是在编码过程中, 可能会需要根据当前网络的状况调整这个目标码率. 该功能可通过此接口实现.
 
+#### 2.5 [编码参数变化回调]
+```
+/// 编码器参数变化回调
+@optional
+@property(nonatomic, copy) void(^encoderConfigUpdateCallback)(UnionEncoderCfg* cfg);
+```
+
 ### 3.  编码器信息查询
-#### 3.1 [编码器配置信息](9)
+#### 3.1 [编码器配置信息][9]
 ```
 /** 当前的编码参数 */
 @property (nonatomic, readonly) UnionEncoderCfg* encoderCfg;
 ```
 
-#### 3.2 [错误信息](10)
+#### 3.2 [错误信息][10]
 ```
 @property (nonatomic, readonly) NSError* error;
 ```
@@ -97,7 +104,7 @@ UnionEncoderCfg 是一个C语言中的union类型, 音频和视频编码器都�
 
 #### 3.3 帧数统计(可选接口)
 
-#### 3.3.1 [丢掉的frame数量](11)
+#### 3.3.1 [丢掉的frame数量][11]
 ```
 /**
  * 获取当次编码过程中丢掉的frame数量.
@@ -105,7 +112,7 @@ UnionEncoderCfg 是一个C语言中的union类型, 音频和视频编码器都�
 @property (nonatomic, readonly) int frameDropped;
 ```
 
-##### 3.3.2 [已编码的frame数量](12)
+##### 3.3.2 [已编码的frame数量][12]
 ```
 /**
  * 获取当次编码过程中已编码的frame数量.

@@ -5,38 +5,36 @@
 
 * 创建音频采集对象
 ```
-_aCapDev = [[UnionAUAudioCapture alloc] init];
+- (id) initWithSampleRate:(double)sampleRate;
 ```
 
 * 启动音频采集
 ```
-[_aCapDev startCapture];
+- (BOOL)startCapture;
 ```
 
 * 停止音频采集
 ```
-[_aCapDev stopCapture];
+- (void)stopCapture;
 ```
 
 * 用户自定义音频采集后回调
 
 ```
-_aCapDev.audioProcessingCallback = ^(CMSampleBufferRef buf){
-}
+@property(nonatomic, copy) void(^audioProcessingCallback)(CMSampleBufferRef sampleBuffer);
 ```
 
 ```
-_aCapDev.pcmProcessingCallback = ^( uint8_t **pData , int len , const AudioStreamBasicDescription *fmt , CMTime timeInfo) {
-
-}
-
+@property(nonatomic, copy) void(^pcmProcessingCallback)(uint8_t** pData, int len, const AudioStreamBasicDescription* fmt, CMTime timeInfo);
 ```
 
 **audioProcessingCallback与pcmProcessingCallback两者只能二选一**
 
 ## 2. 混响场景 
 
-_aCapDev.reverbType = 3;
+```
+@property(nonatomic, assign) int reverbType;
+```
 
 * 取值及效果：
 ```
@@ -47,9 +45,11 @@ _aCapDev.reverbType = 3;
      reverbType ＝4;//小舞台
 ```
 
-## 3. 变声场景  
-
-_aCapDev.effecType = UnionAudioEffectType_ROBOT;
+## 3. 变声场景
+  
+```
+@property(nonatomic, assign) UnionAudioEffectType effectType;
+```
 
 取值范围请参见[文档][2]
 ```

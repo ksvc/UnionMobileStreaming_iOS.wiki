@@ -46,6 +46,7 @@ UnionPublisher模块中可任意添加私有的推流协议，您只需要实现
 ```
 * 使用rtmp推流时，会将外部设置的metadata在onMetaData内容中发送
 * 需要在调用startStream方法前设置
+* 推流过程中设置videoEncCfg和audioEncCfg，publisher会重发一次metadata
 
 ### 2. 推流过程
 

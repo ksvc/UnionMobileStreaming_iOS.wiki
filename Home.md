@@ -39,8 +39,9 @@ UnionMobileStreaming主要提供了在iOS设备上音视频从采集，处理，
   * [UnionATAACEncoder][10]: 基于AudioToolBox的音频编码
   * [UnionVt264Encoder][11]: 基于VideoToolBox的视频编码
 * 发送
-  * [UnionPublisher][12]: 推流模块接口定义，实现该协议即可无缝接入推流SDK
-* **[UnionStreamKit][13]**: 作为简易接口，封装了以上各个组件的创建和连接工作，屏蔽了组合的细节，但是稍微牺牲了一些灵活性。
+  * [UnionAdaptor][12]: 音视频交织及网络自适应模块
+  * [UnionPublisher][13]: 推流模块接口定义，实现该协议即可无缝接入推流SDK
+* **[UnionStreamKit][14]**: 作为简易接口，封装了以上各个组件的创建和连接工作，屏蔽了组合的细节，但是稍微牺牲了一些灵活性。
 
 ## 三、快速集成
 
@@ -91,5 +92,6 @@ $ open UnionStreamDemo.xcworkspace
 [9]: https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Classes/UnionEncoderBase.html
 [10]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Classes/UnionATAACEncoder.html
 [11]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Classes/UnionVt264Encoder.html
-[12]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionPublisher.html
-[13]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Classes/UnionStreamKit.html
+[12]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Classes/UnionAdaptor.html
+[13]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionPublisher.html
+[14]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Classes/UnionStreamKit.html

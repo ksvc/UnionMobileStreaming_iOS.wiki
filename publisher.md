@@ -115,6 +115,23 @@ UnionPublisher模块中可任意添加私有的推流协议，您只需要实现
 
 ```
 
+#### 3.4 [错误原因][12]
+```
+/**
+ @abstract 错误信息
+ @discussion 当状态为UnionPublisherState_Error时可获取相应的错误信息
+ */
+@property (nonatomic, readonly) NSError* error;
+```
+
+具体的错误码详见：[https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Constants/UnionPublisherErrorCode.html][13]
+
+#### 3.5 状态变化通知
+
+```
+FOUNDATION_EXPORT NSString *const UnionPublisherStateDidChangeNotification;
+```
+
 [1]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionPublisher.html
 [2]:https://github.com/ksvc/UnionMobileStreaming_iOS/tree/master/example
 [3]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Classes/UnionLibrtmpPublisher.html
@@ -126,3 +143,5 @@ UnionPublisher模块中可任意添加私有的推流协议，您只需要实现
 [9]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionPublisher.html#//api/name/stopStream
 [10]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Constants/UnionPublisherState.html
 [11]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionPublisher.html#//api/name/publisherState
+[12]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionPublisher.html#//api/name/error
+[13]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Constants/UnionPublisherErrorCode.html

@@ -1,6 +1,7 @@
 # [[推流SDK使用指南|Home]]
 
 ## 1. 集成指南
+* [[kit类使用说明|UnionStreamerKit_Guide]]
 
 ## 2. 基本功能
 ### 2.1 采集

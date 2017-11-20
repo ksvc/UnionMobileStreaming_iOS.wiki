@@ -82,7 +82,7 @@ UnionEncoderCfg 是一个C语言中的union类型, 音频和视频编码器都�
 ```
 在初始配置中, 指定了启动编码器时的目标码率, 但是在编码过程中, 可能会需要根据当前网络的状况调整这个目标码率. 该功能可通过此接口实现.
 
-#### 2.5 [编码参数变化回调]
+#### 2.5 [编码参数变化回调][13]
 ```
 /// 编码器参数变化回调
 @optional
@@ -131,4 +131,5 @@ UnionEncoderCfg 是一个C语言中的union类型, 音频和视频编码器都�
 [9]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionEncoder.html#//api/name/encoderCfg
 [10]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionEncoder.html#//api/name/error
 [11]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionEncoder.html#//api/name/frameDropped
-[12]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionEncoder.html#//api/name/frameDropped
+[12]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionEncoder.html#//api/name/frameEncoded
+[13]:https://ksvc.github.io/UnionMobileStreaming_iOS/doc/html/Protocols/UnionEncoder.html#//api/name/encoderConfigUpdateCallback
